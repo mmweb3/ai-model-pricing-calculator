@@ -1,7 +1,10 @@
 """python3 -m unittest discover tests   (no network needed)"""
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import calc  # noqa: E402
@@ -56,6 +59,29 @@ class Clean(unittest.TestCase):
         got = calc.clean([m("openai/a"), m("openai/a:batch"), m("openai/free", "0"), m("google/pic", out=("image", "text")), m("tiny/b")])
         self.assertEqual([r["id"] for r in got], ["openai/a"])
         self.assertEqual(got[0]["output_per_m"], 2.0)
+
+
+class Save(unittest.TestCase):
+    """The saved copy is replaced only by a full live answer."""
+    full = [row(f"{p} {i}", p, 1, 2) for p in calc.DEFAULT for i in range(5)]
+
+    def run_save(self, rows, kind):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "prices.json"
+            f.write_text(json.dumps({"updated": "2026-12-25", "rows": self.full}))
+            with mock.patch.object(calc, "load", return_value=(rows, "2026-12-26", kind)):
+                try:
+                    calc.save_prices(f)
+                except SystemExit:
+                    pass
+            return json.loads(f.read_text())["updated"]
+
+    def test_full_answer_is_saved(self):
+        self.assertEqual(self.run_save(self.full, "live"), "2026-12-26")
+
+    def test_closed_network_and_cut_answer_are_not(self):
+        self.assertEqual(self.run_save(self.full, "saved"), "2026-12-25")
+        self.assertEqual(self.run_save(self.full[:5], "live"), "2026-12-25")
 
 
 if __name__ == "__main__":
