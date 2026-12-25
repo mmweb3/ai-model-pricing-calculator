@@ -76,6 +76,19 @@ def newest(rows, provider):
     return [min((r for r in own if r["released"] == day), key=lambda r: r["output_per_m"])]
 
 
+def save_prices(path=SAVED):
+    """Refresh the saved copy (run every day by .github/workflows/update-prices.yml). A failed or odd answer never replaces it."""
+    rows, day, kind = load()
+    if kind != "live":
+        sys.exit("Live prices are not available, the saved copy was not changed.")
+    old = json.loads(path.read_text(encoding="utf-8"))["rows"] if path.is_file() else []
+    missing = [p for p in DEFAULT if not newest(rows, p)]
+    if missing or len(rows) < len(old) / 2:
+        sys.exit(f"The answer looks incomplete ({len(rows)} models, was {len(old)}; no models from: {missing or 'none'}). The saved copy was not changed.")
+    path.write_text(json.dumps({"updated": day, "source": API, "rows": rows}, indent=1) + "\n", encoding="utf-8")
+    print(f"Saved {len(rows)} models, {day}")
+
+
 def pick(rows, wanted=None):
     """wanted: names or parts of names ("claude", "sonnet 5.6"). A provider or family name alone gives its newest model."""
     if not wanted:
@@ -116,7 +129,10 @@ def main(argv=None):
     ap.add_argument("--models", help="comma-separated names, for example: claude,gpt,gemini")
     ap.add_argument("--offline", action="store_true", help="use the saved prices")
     ap.add_argument("--json", action="store_true", help="print JSON")
+    ap.add_argument("--save", action="store_true", help="refresh data/prices.json from OpenRouter and stop")
     a = ap.parse_args(argv)
+    if a.save:
+        return save_prices()
     if not a.task and (a.input is None or a.output is None):
         ap.error("give --task, or both --input and --output")
     name, tin, tout, runs = TASKS.get(a.task, ("Custom task", 0, 0, 1))
