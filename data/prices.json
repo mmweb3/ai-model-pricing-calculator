@@ -678,8 +678,8 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B ",
    "provider": "google",
-   "input_per_m": 0.0562,
-   "output_per_m": 0.1688,
+   "input_per_m": 0.05625,
+   "output_per_m": 0.16875,
    "released": "2026-04-03"
   },
   {
