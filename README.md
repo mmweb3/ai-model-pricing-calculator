@@ -53,7 +53,7 @@ The formula: (input tokens × input price + output tokens × output price) / 1,0
 ## FAQ
 
 **Where do the prices come from?**
-From the public [OpenRouter models API](https://openrouter.ai/api/v1/models). If your network blocks it, the script uses the copy in `data/prices.json` and prints its date.
+From the public [OpenRouter models API](https://openrouter.ai/api/v1/models), at the moment you ask. If your network blocks it, the script uses the copy in `data/prices.json` and prints its date. A GitHub Action refreshes that copy every day.
 
 **Which models does it compare by default?**
 The newest general model of OpenAI, Anthropic, Google, xAI, Mistral and DeepSeek. Name others with `--models`.
