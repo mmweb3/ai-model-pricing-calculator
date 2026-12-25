@@ -1,0 +1,26 @@
+name: Update prices
+# Every day: refresh data/prices.json, the copy used when the live OpenRouter prices cannot be reached.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/update-prices.yml"]
+permissions:
+  contents: write
+concurrency: update-prices
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover tests
+      - run: python3 scripts/calc.py --save
+      - run: python3 scripts/calc.py --offline --task article --runs 100
+      - name: Commit
+        run: |
+          git config user.name "0iq data bot"; git config user.email "hello@0iq.marketing"
+          git add data/prices.json
+          git commit -m "Prices: $(date -u +%F)" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
