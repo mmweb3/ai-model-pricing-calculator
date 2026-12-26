@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "source": "https://openrouter.ai/api/v1/models",
  "rows": [
   {
@@ -206,8 +206,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1017",
    "name": "DeepSeek V4.1 Flash 1017",
    "provider": "deepseek",
-   "input_per_m": 0.04,
-   "output_per_m": 0.3,
+   "input_per_m": 0.045,
+   "output_per_m": 0.25,
    "released": "2026-10-17"
   },
   {
@@ -686,8 +686,8 @@
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "provider": "google",
-   "input_per_m": 0.089,
-   "output_per_m": 0.148,
+   "input_per_m": 0.069,
+   "output_per_m": 0.116,
    "released": "2026-04-02"
   },
   {
@@ -846,8 +846,8 @@
    "id": "qwen/qwen3.5-397b-a17b",
    "name": "Qwen3.5 397B A17B",
    "provider": "qwen",
-   "input_per_m": 0.45,
-   "output_per_m": 3.0,
+   "input_per_m": 0.5,
+   "output_per_m": 3.6,
    "released": "2026-02-16"
   },
   {
