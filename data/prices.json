@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "source": "https://openrouter.ai/api/v1/models",
  "rows": [
   {
@@ -54,8 +54,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek V4.1 Flash 1214",
    "provider": "deepseek",
-   "input_per_m": 0.02,
-   "output_per_m": 0.1,
+   "input_per_m": 0.015,
+   "output_per_m": 0.06,
    "released": "2026-12-14"
   },
   {
@@ -686,8 +686,8 @@
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "provider": "google",
-   "input_per_m": 0.085,
-   "output_per_m": 0.142,
+   "input_per_m": 0.083,
+   "output_per_m": 0.139,
    "released": "2026-04-02"
   },
   {
@@ -1134,8 +1134,8 @@
    "id": "qwen/qwen3-coder-30b-a3b-instruct",
    "name": "Qwen3 Coder 30B A3B Instruct",
    "provider": "qwen",
-   "input_per_m": 0.15,
-   "output_per_m": 0.6,
+   "input_per_m": 0.07,
+   "output_per_m": 0.28,
    "released": "2025-07-31"
   },
   {
@@ -1166,8 +1166,8 @@
    "id": "qwen/qwen3-235b-a22b-2507",
    "name": "Qwen3 235B A22B Instruct 2507",
    "provider": "qwen",
-   "input_per_m": 0.14,
-   "output_per_m": 0.8,
+   "input_per_m": 0.09,
+   "output_per_m": 0.55,
    "released": "2025-07-21"
   },
   {
