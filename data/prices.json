@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "https://openrouter.ai/api/v1/models",
  "rows": [
   {
@@ -38,16 +38,16 @@
    "id": "mistralai/mistral-5-flash",
    "name": "Mistral 5 Flash",
    "provider": "mistralai",
-   "input_per_m": 0.084,
-   "output_per_m": 0.24,
+   "input_per_m": 0.168,
+   "output_per_m": 0.48,
    "released": "2026-12-17"
   },
   {
    "id": "mistralai/mistral-5-nano",
    "name": "Mistral 5 Nano",
    "provider": "mistralai",
-   "input_per_m": 0.042,
-   "output_per_m": 0.12,
+   "input_per_m": 0.084,
+   "output_per_m": 0.24,
    "released": "2026-12-17"
   },
   {
@@ -686,8 +686,8 @@
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "provider": "google",
-   "input_per_m": 0.059,
-   "output_per_m": 0.098,
+   "input_per_m": 0.083,
+   "output_per_m": 0.14,
    "released": "2026-04-02"
   },
   {
@@ -1126,8 +1126,8 @@
    "id": "qwen/qwen3-coder-30b-a3b-instruct",
    "name": "Qwen3 Coder 30B A3B Instruct",
    "provider": "qwen",
-   "input_per_m": 0.07,
-   "output_per_m": 0.28,
+   "input_per_m": 0.15,
+   "output_per_m": 0.6,
    "released": "2025-07-31"
   },
   {
@@ -1382,8 +1382,8 @@
    "id": "meta-llama/llama-3.1-8b-instruct",
    "name": "Llama 3.1 8B Instruct",
    "provider": "meta-llama",
-   "input_per_m": 0.02,
-   "output_per_m": 0.04,
+   "input_per_m": 0.05,
+   "output_per_m": 0.08,
    "released": "2024-07-23"
   },
   {
